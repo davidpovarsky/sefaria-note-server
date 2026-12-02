@@ -1,0 +1,73 @@
+{
+  "repository": "davidpovarsky/sefaria-note-server",
+  "baseline_commit": "952d34dde494d9819d19353b6c24162a82efa2a1",
+  "source_preservation": {
+    "repository": "davidpovarsky/sefaria-note-server",
+    "tree": "56ca456ee8a370d15ceb5c0cb8915f0751e2a780",
+    "source_tree_restored": true,
+    "tracked_file_count": 7,
+    "artifact_sha256": "af5f67acaedf8789ad95a6ee92b2df9d80fd0e926d171afd5cd7f9b6cc4eba8f",
+    "artifact_bytes": 3269,
+    "history_coverage": "not included; source tree only",
+    "confidentiality": "Original source contains embedded credentials. Baseline archive remains private and is not part of publication payload."
+  },
+  "baseline_observations": [
+    {
+      "repository": "sefaria-note-server",
+      "check": "startup has no import-time upstream requests",
+      "passed": false,
+      "observed_mock_requests": 2
+    },
+    {
+      "repository": "sefaria-note-server",
+      "check": "python entrypoint starts application",
+      "passed": false,
+      "observed_run_calls": 0
+    },
+    {
+      "repository": "sefaria-note-server",
+      "check": "upstream note form contains valid JSON",
+      "passed": false
+    },
+    {
+      "repository": "sefaria-note-server",
+      "check": "unauthenticated caller is rejected",
+      "passed": false,
+      "observed_response_status": 200
+    }
+  ],
+  "baseline_normalization": {
+    "transformation": "Replace only two credential assignment values with synthetic strings; all other source and line structure preserved.",
+    "replacements": 2,
+    "original_git_blob": "1a8481f8d39359faf50cece9fa5ea2d0b4b87db9",
+    "normalized_sha256": "0279f43475f8d9bf5dac3bd84b4d98f85d0dc394bd350146761c98c0fd4e7129",
+    "scope": "Controlled offline baseline reproduction; not a claim of unmodified baseline execution."
+  },
+  "test_execution": {
+    "status": "PASS",
+    "tests": 16,
+    "failures": 0,
+    "skipped": 0,
+    "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "log_sha256": "8c051655f235435d33740e19f722516bcfefb2a52893f41e365956f61cc51270",
+    "tested_app_sha256": "b5af77072971c14b567487bf5e0c4dcc28f1d1d9f1a11d4574c74537e7caecf7",
+    "tested_suite_sha256": "fccbabfb2ff5aafd40d99fe99fe4e5d5efe95c89116130b0ceb5fbd4a8f56f64",
+    "dependency_versions": [
+      "blinker==1.9.0",
+      "certifi==2026.11.20",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "Flask==3.1.3",
+      "idna==3.20",
+      "itsdangerous==2.2.0",
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.4",
+      "requests==2.34.2",
+      "urllib3==2.8.0",
+      "Werkzeug==3.1.9"
+    ]
+  },
+  "test_boundary": "Flask test client with synthetic credentials and upstream mocks; socket.connect prohibited. No live login, note creation, Docker 3.11 runtime or production acceptance. Source parses with Python 3.11 grammar; execution was Python 3.12.16.",
+  "integration_gate": "Provision independent Sefaria API key and inbound proxy bearer token; update clients; owner verifies deployment. Previously embedded account credentials need owner rotation. No history rewriting."
+}
